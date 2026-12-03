@@ -44,8 +44,9 @@ img{display:block;width:100%;height:auto;}
   padding:8px 18px;border:1.5px solid rgba(255,255,255,.95);border-radius:999px;
   background:rgba(255,255,255,.12);backdrop-filter:blur(10px);
   color:#fff;font-family:"Montserrat",sans-serif;font-weight:300;font-size:17px;line-height:1.2;
-  text-align:center;letter-spacing:.2px;transition:.45s;z-index:10;white-space:nowrap;
+  text-align:center;letter-spacing:.2px;transition:.8s;z-index:10;white-space:nowrap;opacity:0;
 }
+#openText.show{opacity:1;}
 #soundBtn{
   position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;
   padding:12px 18px;border:none;border-radius:30px;background:rgba(0,0,0,.7);color:#fff;
@@ -139,10 +140,16 @@ p.small{font-size:15px;letter-spacing:.06em;}
 
 
 /* таймер */
-.count{display:flex;justify-content:center;gap:10px;margin-top:10px;}
-.count div{min-width:64px;padding:12px 6px;border:1px solid rgba(246,237,228,.5);}
-.count .num{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;color:var(--cream);line-height:1;}
-.count .lab{font-family:"Montserrat",sans-serif;font-weight:300;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,237,228,.75);margin-top:6px;}
+.count{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;}
+.count div{flex:1 1 64px;max-width:100px;min-width:52px;box-sizing:border-box;padding:12px 4px;border:1px solid rgba(246,237,228,.5);}
+.count .num{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;color:var(--cream);line-height:1;}
+.count .lab{font-family:"Montserrat",sans-serif;font-weight:300;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,237,228,.75);margin-top:6px;}
+@media (max-width:380px){
+  .count{gap:6px;}
+  .count div{min-width:44px;padding:10px 2px;}
+  .count .num{font-size:24px;}
+  .count .lab{font-size:8px;letter-spacing:.1em;}
+}
 
 /* плавное появление */
 .fade{opacity:0;transform:scale(.94);transition:opacity 1.2s ease, transform 1.2s ease;}
@@ -463,8 +470,10 @@ const CONFIG = {
   const btn = document.getElementById("soundBtn");
   let started = false;
   video.load();
-  // если видео недоступно — открываем страницу сразу
+  // если видео недоступно — открываем страницу сразу, без подсказки
   video.addEventListener("error", ()=>{ if(!started){ started = true; hideScreen(); } }, true);
+  // подсказка появляется, только когда видео реально готово к показу
+  video.addEventListener("canplay", ()=>{ if(!started) setTimeout(()=>text.classList.add("show"), 500); }, {once:true});
 
   function hideScreen(){
     preloader.classList.add("hide");
@@ -475,7 +484,7 @@ const CONFIG = {
   async function start(){
     if(started) return;
     started = true;
-    text.style.opacity="0";
+    text.classList.remove("show");
     text.style.transform="translateX(-50%) translateY(20px)";
     try{
       await new Promise(res=>{
