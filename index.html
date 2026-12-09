@@ -32,7 +32,7 @@ img{display:block;width:100%;height:auto;}
 /* ===== ПРЕЛОАДЕР (интро) ===== */
 #preloader{
   position:fixed;top:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:540px;height:100vh;background:#000;overflow:hidden;z-index:99999;cursor:pointer;
+  width:100%;max-width:540px;height:100vh;height:100dvh;background:#000;overflow:hidden;z-index:99999;cursor:pointer;
   transition:opacity 1.2s ease, transform 1.2s cubic-bezier(.08,.82,.18,1);
 }
 #preloader.hide{opacity:0;transform:translateX(-50%) scale(1.05);pointer-events:none;}
@@ -450,6 +450,13 @@ const ICONS = {
 (() => {
   const preloader = document.getElementById("preloader");
   const video = document.getElementById("introVideo");
+  // интро закрывает весь реальный экран: фиксируем высоту и блокируем прокрутку страницы
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+  function sizePre(){ preloader.style.height = window.innerHeight + "px"; }
+  sizePre();
+  window.addEventListener("resize", sizePre);
+  window.addEventListener("orientationchange", sizePre);
   const text = document.getElementById("openText");
   const music = document.getElementById("bg-music");
   const btn = document.getElementById("soundBtn");
@@ -461,6 +468,8 @@ const ICONS = {
   video.addEventListener("canplay", ()=>{ if(!started) setTimeout(()=>text.classList.add("show"), 500); }, {once:true});
 
   function hideScreen(){
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
     preloader.classList.add("hide");
     setTimeout(()=>{ preloader.style.display="none"; }, 1200);
   }
