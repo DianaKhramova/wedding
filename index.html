@@ -31,8 +31,8 @@ img{display:block;width:100%;height:auto;}
 
 /* ===== ПРЕЛОАДЕР (интро) ===== */
 #preloader{
-  position:fixed;top:0;left:50%;transform:translateX(-50%);
-  width:100%;max-width:540px;height:100vh;height:100dvh;background:#000;overflow:hidden;z-index:99999;cursor:pointer;
+  position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:540px;background:#000;overflow:hidden;z-index:99999;cursor:pointer;
   transition:opacity 1.2s ease, transform 1.2s cubic-bezier(.08,.82,.18,1);
 }
 #preloader.hide{opacity:0;transform:translateX(-50%) scale(1.05);pointer-events:none;}
@@ -81,7 +81,7 @@ p{font-size:19px;line-height:1.65;margin:0 0 14px;font-weight:500;}
 p.small{font-size:15px;letter-spacing:.06em;}
 
 /* печать-монограмма (картинка ФС) */
-.seal-img{width:112px;height:112px;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 5px 12px rgba(72,11,18,.35));}
+.seal-img{width:142px;height:142px;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 5px 12px rgba(72,11,18,.35));}
 /* старая печать-кружок (больше не используется) */
 .seal{width:92px;height:92px;margin:0 auto 26px;border-radius:50%;
   background:radial-gradient(circle at 35% 30%, #7a1a22, var(--bordeaux) 70%);
@@ -450,13 +450,9 @@ const ICONS = {
 (() => {
   const preloader = document.getElementById("preloader");
   const video = document.getElementById("introVideo");
-  // интро закрывает весь реальный экран: фиксируем высоту и блокируем прокрутку страницы
+  // интро закрывает весь реальный экран: блокируем прокрутку страницы, высоту берёт top:0;bottom:0
   document.documentElement.style.overflow = "hidden";
   document.body.style.overflow = "hidden";
-  function sizePre(){ preloader.style.height = window.innerHeight + "px"; }
-  sizePre();
-  window.addEventListener("resize", sizePre);
-  window.addEventListener("orientationchange", sizePre);
   const text = document.getElementById("openText");
   const music = document.getElementById("bg-music");
   const btn = document.getElementById("soundBtn");
